@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Swiggy Cart</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: whitesmoke;
+}
+
+h1 {
+  background: #fc8019 ;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+h2 {
+  text-align: center;
+  background: white;
+  padding: 10px;
+}
+
+.cart {
+  background-color: white;
+  margin: 15px;
+  padding: 15px;
+  border-radius: 6px;
+}
+.item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.item-name {
+  font-weight: bold;
+}
+.qtycontrol button {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #fc8019;
+  background: white;
+  color: #fc8019;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.total-box {
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 5px 0;
+}
+
+.grand-total {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #ddd;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Cart</h1>
+<h2>Hotel Srinivas Bhavan</h2>
+
+<div class="cart">
+
+  <div class="item">
+    <div>
+      <div class="item-name">Veg Burger</div>
+      <div>₹129</div>
+    </div>
+    <div class="qtycontrol">
+      <button onclick="updateQty(0,-1)">−</button>
+      <span id="qty0">1</span>
+      <button onclick="updateQty(0,1)">+</button>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="item">
+    <div>
+      <div class="item-name">Pizza</div>
+      <div>₹199</div>
+    </div>
+    <div class="qtycontrol">
+      <button onclick="updateQty(1,-1)">−</button>
+      <span id="qty1">1</span>
+      <button onclick="updateQty(1,1)">+</button>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="item">
+    <div>
+      <div class="item-name">Coke</div>
+      <div>₹99</div>
+    </div>
+    <div class="qtycontrol">
+      <button onclick="updateQty(2,-1)">−</button>
+      <span id="qty2">1</span>
+      <button onclick="updateQty(2,1)">+</button>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="total-box">
+    <div class="total-row">
+      <span>Item Total</span>
+      <span id="itemTotal">₹427</span>
+    </div>
+
+    <div class="total-row">
+      <span>Delivery Charges</span>
+      <span>₹40</span>
+    </div>
+
+    <hr>
+
+    <div class="total-row grand-total">
+      <span>Grand Total</span>
+      <span id="grandTotal">₹637</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const prices = [129, 199, 99];
+  let quantities = [1, 1, 1];
+  const deliveryCharge = 40;
+
+  function updateQty(index, change) {
+    quantities[index] += change;
+    if (quantities[index] < 1) quantities[index] = 1;
+
+    document.getElementById("qty" + index).innerText = quantities[index];
+    calculateTotal();
+  }
+
+  function calculateTotal() {
+    let itemTotal = 0;
+
+    for (let i = 0; i < prices.length; i++) {
+      itemTotal += prices[i] * quantities[i];
+    }
+
+    document.getElementById("itemTotal").innerText = "₹" + itemTotal;
+    document.getElementById("grandTotal").innerText =
+      "₹" + (itemTotal + deliveryCharge);
+  }
+</script>
+
+</body>
+</html>
